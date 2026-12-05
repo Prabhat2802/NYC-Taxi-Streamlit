@@ -57,12 +57,44 @@ st.divider()
 # ---------------------------------------------------------
 @st.cache_resource
 def get_connection():
-    return connect(
-        s3_staging_dir="s3://nyc-taxi-dataset-006/athena-query-results/",
-        region_name="ap-southeast-2",
-        schema_name="nyc_taxi_db",
-        work_group="primary"
-    )
+    """
+    Connect to Athena.
+
+    On Streamlit Community Cloud, credentials are read from:
+    [aws] in Streamlit Secrets.
+    Locally, PyAthena uses the normal AWS credential chain
+    (for example, credentials configured with `aws configure`).
+    """
+    connection_options = {
+        "s3_staging_dir": "s3://nyc-taxi-dataset-006/athena-query-results/",
+        "region_name": "ap-southeast-2",
+        "schema_name": "nyc_taxi_db",
+        "work_group": "primary",
+    }
+
+    try:
+        aws_secrets = st.secrets["aws"]
+    except (KeyError, FileNotFoundError):
+        aws_secrets = None
+
+    if aws_secrets is not None:
+        access_key = aws_secrets.get("aws_access_key_id")
+        secret_key = aws_secrets.get("aws_secret_access_key")
+        session_token = aws_secrets.get("aws_session_token")
+
+        if not access_key or not secret_key:
+            raise ValueError(
+                "Streamlit Secrets are missing aws_access_key_id or "
+                "aws_secret_access_key. Add both under the [aws] section."
+            )
+
+        connection_options["aws_access_key_id"] = access_key
+        connection_options["aws_secret_access_key"] = secret_key
+
+        if session_token:
+            connection_options["aws_session_token"] = session_token
+
+    return connect(**connection_options)
 
 
 def run_query(query):
