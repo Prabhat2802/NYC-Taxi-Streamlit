@@ -2,6 +2,14 @@
 
 An end-to-end data engineering and analytics project that processes NYC Yellow Taxi trip data on AWS and presents interactive insights through a Streamlit dashboard.
 
+
+## 🚀 Live Dashboard
+
+[**View NYC Yellow Taxi Analytics Dashboard**](https://nyc-yellow-taxi-analytics.streamlit.app/)
+
+An interactive dashboard analyzing 3.47M+ NYC Yellow Taxi trip records using AWS and Python.
+
+
 ## Project overview
 
 This project demonstrates a cloud-based data workflow using **Amazon S3, AWS Glue, Amazon Athena, Python, and Streamlit**. Raw taxi data is stored in S3, transformed into a curated dataset through AWS Glue, cataloged for querying, and analyzed with Athena. The Streamlit application provides an interactive dashboard with date filtering and multiple visual analyses.
