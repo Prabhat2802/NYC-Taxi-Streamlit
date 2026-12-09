@@ -74,12 +74,10 @@ def get_connection():
 
     try:
         aws_secrets = st.secrets["aws"]
-        st.write("AWS secrets section found:", True)
-        st.write("Access key present:", bool(aws_secrets.get("aws_access_key_id")))
-        st.write("Secret key present:", bool(aws_secrets.get("aws_secret_access_key")))
+        
     except (KeyError, FileNotFoundError):
         aws_secrets = None
-        st.write("AWS secrets section NOT found")
+        
 
     if aws_secrets is not None:
         access_key = aws_secrets.get("aws_access_key_id")
