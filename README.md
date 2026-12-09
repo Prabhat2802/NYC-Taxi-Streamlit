@@ -46,6 +46,22 @@ flowchart LR
 
 All dashboard analyses use the selected pickup-date range.
 
+## Dashboard screenshots
+
+Add the following screenshots to a folder named `screenshots` in the repository. Use these exact filenames so the images render below:
+
+### Dashboard overview
+
+![NYC Yellow Taxi dashboard overview](screenshots/dashboard-overview.png)
+
+### Monthly trip trends
+
+![Monthly Yellow Taxi trip trends](screenshots/monthly-trip-trends.png)
+
+### Borough-wise trip distribution
+
+![Borough-wise trip distribution](screenshots/borough-distribution.png)
+
 ## Data and AWS configuration
 
 The project was configured with the following AWS resources:
